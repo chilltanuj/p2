@@ -2,7 +2,7 @@ package routes
 
 import (
     "github.com/gin-gonic/gin"
-    "backend/controllers"
+    "backend/controllers" // import your controllers
 )
 
 func SetupRouter() *gin.Engine {
@@ -24,6 +24,10 @@ func SetupRouter() *gin.Engine {
     // Payments
     r.GET("/api/payments", controllers.GetPayments)
     r.POST("/api/payments", controllers.AddPayment)
+    r.PUT("/api/payments/pay/:id", controllers.PayPayment)
+
+    // PDF download
+    r.GET("/api/payments/download", controllers.DownloadPaymentsPDF)
 
     return r
 }
